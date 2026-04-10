@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-accent-blue: #2563eb;
+  --color-accent-light-blue: #60a5fa;
+  
+  --color-wall-light: #ffffff;
+  --color-wall-dark: #0f172a;
+  
+  --color-paper-light: #ffffff;
+  --color-paper-dark: #1e1e22;
+
+  /* Enhanced High-Contrast Colors */
+  --color-cal-main: #111827; 
+  --color-cal-muted: #6b7280;
+  --color-cal-border: #e2e8f0;
+
+  --shadow-wall-calendar: 0 30px 60px -12px rgba(0,0,0,0.25), 0 18px 36px -18px rgba(0,0,0,0.3);
+}
+
+.dark {
+  --color-cal-main: #f9fafb;
+  --color-cal-muted: #9ca3af;
+  --color-cal-border: #334155;
+}
+
+@layer base {
+  body {
+    @apply transition-all duration-700 overflow-x-hidden min-h-screen bg-fixed;
+    background-image: url("./assets/wall_texture.png");
+    background-repeat: repeat;
+    background-size: 600px;
+  }
+  
+  .dark body { 
+    /* Darkening the texture with a gradient overlay instead of a solid color blend */
+    background-image: 
+      radial-gradient(circle at center, rgba(15, 23, 42, 0.7) 0%, rgba(2, 6, 23, 0.95) 100%), 
+      url("./assets/wall_texture.png");
+    background-blend-mode: normal;
+  }
+  
+  .light body { 
+    background-color: #f1f5f9; /* Light Slate base */
+    background-image: 
+      radial-gradient(circle at center, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 100%), 
+      url("./assets/wall_texture.png");
+    background-blend-mode: overlay;
+  }
+}
+
+@layer components {
+  /* Dynamic Wall Lighting Overlay */
+  .wall-texture {
+    @apply fixed inset-0 pointer-events-none z-[-1] transition-opacity duration-1000;
+  }
+  
+  .light .wall-texture {
+    background: radial-gradient(circle at 80% 10%, rgba(255,255,200,0.1) 0%, transparent 60%);
+    opacity: 1;
+  }
+
+  /* Physical Calendar Card */
+  .calendar-card {
+    @apply relative mx-auto bg-paper-light shadow-wall-calendar rounded-b-lg transition-all duration-500;
+    width: min(95vw, 850px);
+  }
+  .dark .calendar-card {
+    @apply bg-paper-dark;
+  }
+
+  /* Spiral Binder Simulation */
+  .spiral-binder {
+    @apply absolute top-0 left-0 right-0 h-10 flex justify-center gap-4 -translate-y-5 z-20;
+  }
+  
+  .spiral-ring {
+    @apply w-2 h-10 bg-gradient-to-b from-gray-400 to-gray-600 rounded-full shadow-md;
+  }
+  .dark .spiral-ring {
+    @apply from-gray-600 to-gray-800;
+  }
+
+  /* Wall Hook */
+  .wall-hook {
+    @apply absolute top-[-60px] left-1/2 -translate-x-1/2 w-4 h-4 bg-gray-500 rounded-full shadow-lg;
+    &::after {
+      content: '';
+      @apply absolute top-2 left-1/2 -translate-x-1/2 w-0.5 h-10 bg-gray-400;
+    }
+  }
+
+  /* Ruled Lines for Notes */
+  .ruled-lines {
+    background-image: linear-gradient(var(--color-cal-border) 1px, transparent 1px);
+    background-size: 100% 2.5rem;
+    line-height: 2.5rem;
+  }
+
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-blue to-accent-light-blue;
+  }
+
+  /* Lightbulb Glow */
+  .bulb-glow {
+    @apply absolute -inset-2 bg-yellow-400/30 rounded-full blur-xl opacity-0 transition-opacity duration-500;
+  }
+  .light .bulb-glow {
+    @apply opacity-100;
+  }
+}
+
+/* 3D Page Flip */
+.perspective-2000 {
+  perspective: 2000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-black/10 dark:bg-white/10 rounded-full;
+}
